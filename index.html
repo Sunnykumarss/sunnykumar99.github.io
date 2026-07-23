@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sunny Kumar — Portfolio</title>
+<meta name="description" content="Portfolio of Sunny Kumar — Web Developer & Data Analyst">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  /* ============================================
+     EDIT KARNE KE LIYE: Yeh rahe colors, agar
+     change karna ho to bas yahan values badlein
+  ============================================ */
+  :root{
+    --bg: #12141c;
+    --bg-soft: #171a24;
+    --ink: #f2efe9;
+    --ink-dim: #8b90a0;
+    --amber: #e8a33d;
+    --teal: #3fa78a;
+    --line: rgba(242,239,233,0.1);
+    --serif: 'Fraunces', serif;
+    --sans: 'Inter', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--sans);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+
+  a{ color:inherit; text-decoration:none; }
+
+  ::selection{ background:var(--amber); color:var(--bg); }
+
+  .wrap{
+    max-width:1080px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed;
+    top:0; left:0; right:0;
+    z-index:100;
+    background:rgba(18,20,28,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:20px 32px;
+    max-width:1080px;
+    margin:0 auto;
+  }
+  .logo{
+    font-family:var(--mono);
+    font-size:14px;
+    color:var(--amber);
+    letter-spacing:0.5px;
+  }
+  .nav-links{
+    display:flex;
+    gap:32px;
+    list-style:none;
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--ink-dim);
+  }
+  .nav-links a:hover{ color:var(--ink); }
+  .nav-links .num{ color:var(--amber); margin-right:4px; }
+
+  .menu-btn{
+    display:none;
+    flex-direction:column;
+    gap:5px;
+    background:none;
+    border:none;
+    cursor:pointer;
+  }
+  .menu-btn span{
+    width:22px; height:2px; background:var(--ink);
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding-top:80px;
+    position:relative;
+  }
+  .hero-eyebrow{
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--teal);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:28px;
+  }
+  .dot{
+    width:8px; height:8px;
+    border-radius:50%;
+    background:var(--teal);
+    box-shadow:0 0 0 0 rgba(63,167,138,0.6);
+    animation:pulse 2s infinite;
+  }
+  @keyframes pulse{
+    0%{ box-shadow:0 0 0 0 rgba(63,167,138,0.5); }
+    70%{ box-shadow:0 0 0 8px rgba(63,167,138,0); }
+    100%{ box-shadow:0 0 0 0 rgba(63,167,138,0); }
+  }
+  .hero h1{
+    font-family:var(--serif);
+    font-weight:500;
+    font-size:clamp(42px, 8vw, 84px);
+    line-height:1.02;
+    letter-spacing:-1px;
+    max-width:900px;
+  }
+  .hero h1 em{
+    font-style:italic;
+    font-weight:500;
+    color:var(--amber);
+  }
+  .hero p{
+    margin-top:28px;
+    max-width:520px;
+    color:var(--ink-dim);
+    font-size:17px;
+  }
+  .hero-cta{
+    margin-top:40px;
+    display:flex;
+    gap:16px;
+    flex-wrap:wrap;
+  }
+  .btn{
+    font-family:var(--mono);
+    font-size:13px;
+    padding:14px 26px;
+    border-radius:2px;
+    border:1px solid var(--line);
+    transition:all 0.25s ease;
+    display:inline-block;
+  }
+  .btn-primary{
+    background:var(--amber);
+    color:var(--bg);
+    border-color:var(--amber);
+    font-weight:500;
+  }
+  .btn-primary:hover{ background:transparent; color:var(--amber); }
+  .btn-ghost:hover{ border-color:var(--ink); }
+
+  .scroll-hint{
+    position:absolute;
+    bottom:40px;
+    left:32px;
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--ink-dim);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .scroll-hint::after{
+    content:'';
+    width:1px; height:36px;
+    background:linear-gradient(var(--ink-dim), transparent);
+  }
+
+  /* ---------- SECTION LABEL (signature: numbered log) ---------- */
+  .section{
+    padding:120px 0;
+    border-top:1px solid var(--line);
+  }
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    gap:16px;
+    margin-bottom:56px;
+  }
+  .section-head .idx{
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--amber);
+  }
+  .section-head h2{
+    font-family:var(--serif);
+    font-weight:500;
+    font-size:36px;
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{
+    display:grid;
+    grid-template-columns:1.2fr 0.8fr;
+    gap:60px;
+  }
+  .about-grid p{
+    color:var(--ink-dim);
+    font-size:17px;
+    margin-bottom:20px;
+  }
+  .about-grid p strong{ color:var(--ink); font-weight:500; }
+
+  .skills-list{
+    display:flex;
+    flex-direction:column;
+    gap:0;
+  }
+  .skill-row{
+    display:flex;
+    justify-content:space-between;
+    padding:14px 0;
+    border-bottom:1px solid var(--line);
+    font-family:var(--mono);
+    font-size:14px;
+  }
+  .skill-row span:last-child{ color:var(--ink-dim); }
+
+  /* ---------- PROJECTS ---------- */
+  .project{
+    display:grid;
+    grid-template-columns:80px 1fr;
+    gap:24px;
+    padding:36px 0;
+    border-bottom:1px solid var(--line);
+    transition:padding-left 0.3s ease;
+  }
+  .project:hover{ padding-left:12px; }
+  .project:last-child{ border-bottom:none; }
+  .project .pnum{
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--ink-dim);
+    padding-top:6px;
+  }
+  .project-body h3{
+    font-family:var(--serif);
+    font-size:26px;
+    font-weight:500;
+    margin-bottom:10px;
+  }
+  .project-body h3 a{ border-bottom:1px solid transparent; }
+  .project-body h3 a:hover{ border-color:var(--amber); color:var(--amber); }
+  .project-body p{
+    color:var(--ink-dim);
+    max-width:600px;
+    margin-bottom:14px;
+  }
+  .tags{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+  }
+  .tag{
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--teal);
+    border:1px solid rgba(63,167,138,0.3);
+    padding:4px 10px;
+    border-radius:20px;
+  }
+
+  /* ---------- CONTACT ---------- */
+  .contact{
+    text-align:left;
+  }
+  .contact h2{
+    font-family:var(--serif);
+    font-weight:500;
+    font-size:clamp(32px, 6vw, 56px);
+    max-width:700px;
+    margin-bottom:32px;
+  }
+  .contact-links{
+    display:flex;
+    flex-wrap:wrap;
+    gap:16px;
+    margin-top:24px;
+  }
+  .contact-links a{
+    font-family:var(--mono);
+    font-size:14px;
+    padding:12px 20px;
+    border:1px solid var(--line);
+    border-radius:2px;
+  }
+  .contact-links a:hover{ border-color:var(--amber); color:var(--amber); }
+
+  footer{
+    padding:32px;
+    text-align:center;
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--ink-dim);
+    border-top:1px solid var(--line);
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:768px){
+    .nav-links{ display:none; }
+    .menu-btn{ display:flex; }
+    .about-grid{ grid-template-columns:1fr; }
+    .project{ grid-template-columns:1fr; }
+    .wrap{ padding:0 20px; }
+    nav{ padding:18px 20px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation:none !important; transition:none !important; scroll-behavior:auto !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="logo">SK<span style="color:var(--ink-dim)">.dev</span></div>
+    <ul class="nav-links">
+      <li><a href="#about"><span class="num">01</span>About</a></li>
+      <li><a href="#work"><span class="num">02</span>Work</a></li>
+      <li><a href="#contact"><span class="num">03</span>Contact</a></li>
+    </ul>
+    <button class="menu-btn" aria-label="Menu"><span></span><span></span><span></span></button>
+  </nav>
+</header>
+
+<main>
+  <!-- ================= HERO ================= -->
+  <!-- EDIT: apna naam, tagline aur intro yahan daalein -->
+  <section class="hero wrap">
+    <div class="hero-eyebrow"><span class="dot"></span> Available for freelance & full-time roles</div>
+    <h1>Sunny Kumar builds<br>clean web experiences <em>backed by data.</em></h1>
+    <p>I'm a web developer and business analyst based in New Delhi, India. I build responsive websites and use data to drive growth decisions — from frontend code to Excel dashboards.</p>
+    <div class="hero-cta">
+      <a href="#work" class="btn btn-primary">View my work</a>
+      <a href="#contact" class="btn btn-ghost">Get in touch</a>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT ================= -->
+  <section class="section wrap" id="about">
+    <div class="section-head"><span class="idx">01</span><h2>About</h2></div>
+    <div class="about-grid">
+      <div>
+        <p><strong>I'm an Information Technology graduate</strong> from Krishna Engineering College (AKTU), with hands-on experience across frontend development, business growth, and data analysis.</p>
+        <p>During my internship at IBM SkillsBuild, I built responsive websites and a task management app from scratch. Later, as an Associate at CINCOONI, I managed client relationships and used data to drive a 30% increase in qualified leads. I enjoy work where code and data come together to solve real problems.</p>
+      </div>
+      <div class="skills-list">
+        <div class="skill-row"><span>HTML / CSS</span><span>Advanced</span></div>
+        <div class="skill-row"><span>JavaScript</span><span>Intermediate</span></div>
+        <div class="skill-row"><span>Python / SQL</span><span>Intermediate</span></div>
+        <div class="skill-row"><span>Power BI / Excel</span><span>Advanced</span></div>
+        <div class="skill-row"><span>Git / PostgreSQL</span><span>Intermediate</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= WORK / PROJECTS ================= -->
+  <section class="section wrap" id="work">
+    <div class="section-head"><span class="idx">02</span><h2>Selected Work</h2></div>
+
+    <div class="project">
+      <div class="pnum">01</div>
+      <div class="project-body">
+        <h3><a href="#" target="_blank">Zomato Landing Page Clone</a></h3>
+        <p>A fully responsive Zomato landing page clone built with semantic HTML and CSS Flexbox/Grid, compatible across 5+ screen sizes with a mobile-first design.</p>
+        <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span></div>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="pnum">02</div>
+      <div class="project-body">
+        <h3><a href="#" target="_blank">Tasky — Task Management App</a></h3>
+        <p>A task management app built with HTML, CSS and JavaScript, using localStorage for persistent data with zero backend dependencies.</p>
+        <div class="tags"><span class="tag">JavaScript</span><span class="tag">HTML</span><span class="tag">CSS</span></div>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="pnum">03</div>
+      <div class="project-body">
+        <h3><a href="#" target="_blank">Sales Data Analysis Dashboard</a></h3>
+        <p>An interactive Excel dashboard visualizing 12 months of sales KPIs across gender, age, state and channel, uncovering key customer segments for targeted marketing.</p>
+        <div class="tags"><span class="tag">Excel</span><span class="tag">Pivot Tables</span><span class="tag">Power BI</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section class="section wrap contact" id="contact">
+    <div class="section-head"><span class="idx">03</span><h2 style="font-size:36px;">Contact</h2></div>
+    <h2>Let's build<br>something together.</h2>
+    <div class="contact-links">
+      <a href="mailto:sunnykumar707952@gmail.com">sunnykumar707952@gmail.com</a>
+      <a href="https://linkedin.com/in/sunny-kumar-a22ba4263" target="_blank">LinkedIn ↗</a>
+      <a href="#" target="_blank">Resume ↗</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  © 2026 Sunny Kumar. Built with HTML, CSS & JS.
+</footer>
+
+<script>
+  // Mobile menu toggle (simple)
+  const menuBtn = document.querySelector('.menu-btn');
+  const navLinks = document.querySelector('.nav-links');
+  if(menuBtn){
+    menuBtn.addEventListener('click', () => {
+      navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+      navLinks.style.position = 'absolute';
+      navLinks.style.top = '64px';
+      navLinks.style.right = '20px';
+      navLinks.style.background = '#171a24';
+      navLinks.style.flexDirection = 'column';
+      navLinks.style.padding = '20px';
+      navLinks.style.border = '1px solid rgba(242,239,233,0.1)';
+    });
+  }
+</script>
+
+</body>
+</html>
